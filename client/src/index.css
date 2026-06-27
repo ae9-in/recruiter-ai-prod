@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0A0D14;
+  --color-surface: #111827;
+  --color-surface-2: #1C2333;
+  --color-border-custom: #2A3347;
+  --color-accent: #6366F1;
+  --color-accent-2: #8B5CF6;
+  --color-accent-glow: rgba(99, 102, 241, 0.15);
+  --color-success-custom: #10B981;
+  --color-warning-custom: #F59E0B;
+  --color-danger-custom: #EF4444;
+  --color-text-custom: #F1F5F9;
+  --color-text-muted: #94A3B8;
+  --color-text-dim: #475569;
+
+  --font-display: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-glow-pulse: glow-pulse 3s infinite ease-in-out;
+  --animate-rec-pulse: rec-pulse 1.5s infinite ease-in-out;
+  --animate-wave-bar: wave-bar 1.2s infinite ease-in-out;
+}
+
+/* Custom Design System Tokens */
+:root {
+  --color-void: #0A0D14;
+  --color-surface: #111827;
+  --color-surface-2: #1C2333;
+  --color-border: #2A3347;
+  --color-accent: #6366F1;
+  --color-accent-2: #8B5CF6;
+  --color-accent-glow: rgba(99, 102, 241, 0.12);
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-text: #F1F5F9;
+  --color-text-muted: #94A3B8;
+  --color-text-dim: #475569;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-text);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* dot-grid hero layout background */
+.dot-grid {
+  background-image: radial-gradient(circle, #2A3347 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glowing Mesh Hero Header BG */
+.hero-mesh {
+  position: relative;
+  overflow: hidden;
+}
+.hero-mesh::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  animation: mesh-rotate 25s infinite linear;
+}
+
+@keyframes mesh-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Glassmorphism primitives */
+.glassmorphism {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 51, 71, 0.8);
+}
+
+/* Keyframe Animations */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px 0px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(99, 102, 241, 0.4);
+  }
+}
+
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Custom Cursor class override */
+.custom-cursor-active, .custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Floating Animations for Hero widgets */
+@keyframes float-1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1deg); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+.float-card-1 {
+  animation: float-1 6s infinite ease-in-out;
+}
+.float-card-2 {
+  animation: float-2 5s infinite ease-in-out;
+}
+.float-card-3 {
+  animation: float-3 7s infinite ease-in-out;
+}
+
+/* Logo Ticker scroll keyframe */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker-scroll {
+  display: flex;
+  animation: ticker-scroll 25s linear infinite;
+  width: max-content;
+}
+.animate-ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* CTA Rotating Rings and Drifting Particles */
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes spin-reverse-slow {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 50s linear infinite;
+}
+
+@keyframes particle-drift {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-500px); opacity: 0; }
+}
+.animate-particle-drift {
+  animation: particle-drift linear infinite;
+}
+
+/* Radial Spotlight Overlays */
+.bg-radial-spotlights {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 75% 40%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 85% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 20% 30%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+}
+
+.bg-radial-cta-glow {
+  background-image: radial-gradient(circle 350px at 50% 50%, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
+}
+
+.dot-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.hero-fade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, #070A10);
+  pointer-events: none;
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-flow {
+  animation: gradient-flow 4s ease infinite;
+}
+
